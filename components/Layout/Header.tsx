@@ -2,7 +2,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ThemeToggle } from './ThemeToggle';
-import { Zap } from 'lucide-react';
+import { Sparkles, Zap } from 'lucide-react';
 
 export const Header: React.FC = () => {
   return (
@@ -22,6 +22,13 @@ export const Header: React.FC = () => {
         </Link>
         
         <div className="flex items-center gap-4">
+          <Link
+            to="/ask-ai"
+            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-fuchsia-50 dark:bg-fuchsia-900/20 border border-fuchsia-200 dark:border-fuchsia-900/50 text-xs font-semibold text-fuchsia-700 dark:text-fuchsia-300 hover:bg-fuchsia-100 dark:hover:bg-fuchsia-900/30 transition-colors"
+          >
+            <Sparkles size={12} />
+            <span>Ask AI</span>
+          </Link>
           <div className="hidden md:flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-400">
             <Zap size={12} className="text-amber-500 fill-amber-500" />
             <span>Local & Private</span>

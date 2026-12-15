@@ -11,8 +11,8 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [react()],
       define: {
-        'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
-        'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+        // Inlined at build time; empty string when no key is configured.
+        __ZENPDF_ENV_KEY__: JSON.stringify(env.API_KEY || env.GEMINI_API_KEY || '')
       },
       resolve: {
         alias: {

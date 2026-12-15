@@ -1,6 +1,7 @@
 import React from 'react';
 
 export enum ToolType {
+  ASK_AI = 'ask-ai',
   MERGE = 'merge',
   SPLIT = 'split',
   COMPRESS = 'compress',

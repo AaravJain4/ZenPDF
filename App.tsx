@@ -8,6 +8,7 @@ import { Loader2 } from 'lucide-react';
 
 // Lazy Load Tools to split code chunks (pdf-lib, etc.)
 // This prevents the main bundle from including heavy PDF libraries until needed.
+const AskAI = React.lazy(() => import('./components/Tools/AskAI').then(module => ({ default: module.AskAI })));
 const MergePDF = React.lazy(() => import('./components/Tools/MergePDF').then(module => ({ default: module.MergePDF })));
 const ImageToPDF = React.lazy(() => import('./components/Tools/ImageToPDF').then(module => ({ default: module.ImageToPDF })));
 const SplitPDF = React.lazy(() => import('./components/Tools/SplitPDF').then(module => ({ default: module.SplitPDF })));
@@ -55,6 +56,7 @@ const AnimatedRoutes = () => {
             <Route path="/" element={<Dashboard />} />
             
             {/* Tier 1: Hero Tools */}
+            <Route path="/ask-ai" element={<AskAI />} />
             <Route path="/compress" element={<CompressPDF />} />
             <Route path="/merge" element={<MergePDF />} />
             <Route path="/split" element={<SplitPDF />} />

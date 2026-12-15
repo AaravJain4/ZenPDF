@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { 
   FileStack, Scissors, Image as ImageIcon, RotateCw, Shield, 
   FileText, Layers, Lock, FileSearch, ArrowRight, Search, 
-  FileImage, PenTool, Eraser, Move, Unlock, Maximize, GitCompare, ScanText, FileSignature, Github, HelpCircle
+  FileImage, PenTool, Eraser, Move, Unlock, Maximize, GitCompare, ScanText, FileSignature, Github, HelpCircle, Sparkles
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ToolRoute } from '../../types';
@@ -12,6 +12,16 @@ import { ToolRoute } from '../../types';
 // SEO-Optimized Tool Registry
 const tools: ToolRoute[] = [
   // --- TIER 1: HIGH INTENT (Hero Tools) ---
+  { 
+    path: '/ask-ai', 
+    label: 'Ask AI', 
+    description: 'Chat with your PDF and get cited answers.', 
+    icon: Sparkles, 
+    color: 'text-fuchsia-500', 
+    category: 'core', 
+    tier: 1,
+    keywords: ['rag', 'ai', 'chat', 'question', 'answer', 'ask', 'summarize', 'gemini', 'document']
+  },
   { 
     path: '/compress', 
     label: 'Compress PDF', 
@@ -375,9 +385,12 @@ export const Dashboard = () => {
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">Privacy First</h3>
             </div>
             <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed mb-4">
-              ZenPDF runs <strong>100% locally</strong> in your browser. 
+              Every PDF tool except <strong>Ask AI</strong> runs <strong>100% locally</strong> in your browser. 
               Your files never leave your device and are never uploaded to any server. 
               You can even turn off your internet and use it offline.
+            </p>
+            <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">
+              Ask AI is opt-in: only your question and the matching document excerpts are sent to Google Gemini.
             </p>
           </div>
           

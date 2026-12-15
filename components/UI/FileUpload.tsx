@@ -7,13 +7,15 @@ interface FileUploadProps {
   accept: string;
   multiple?: boolean;
   label?: string;
+  hint?: string;
 }
 
 export const FileUpload: React.FC<FileUploadProps> = ({ 
   onFilesSelected, 
   accept, 
   multiple = false,
-  label = "Drop your PDF here"
+  label = "Drop your PDF here",
+  hint
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -79,7 +81,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       
       <h3 className="text-xl font-semibold text-slate-800 dark:text-white mb-2">{label}</h3>
       <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
-        Or click to browse. Files are processed locally and never uploaded.
+        {hint ?? 'Or click to browse. Files are processed locally and never uploaded.'}
       </p>
     </motion.div>
   );
